@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Replaced `images/midnight.png` with the white banner artwork from `images/midnight_white.png`.
 - Changed the Midnight banner text to white for better contrast.
 - Added the linked Midnight banner to the homepage top bar.
 - Changed the Praise & Worship section subtitle to “Worship in Spirit with Your Eyes and Ears”, split across two lines.
