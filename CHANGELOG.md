@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed the Midnight banner text to white for better contrast.
+- Added the linked Midnight banner to the homepage top bar.
 - Changed the Praise & Worship section subtitle to “Worship in Spirit with Your Eyes and Ears”, split across two lines.
 - Renamed `jesus.html` to `jesuschrist.html`, updated its page title and heading to “Jesus Christ”, and updated the Praise & Worship button label and link.
 - Renamed `houseofdavid.html` to `kingdavid.html` and `thechosen.html` to `jesus.html`, and updated the Praise & Worship button links.

@@ -61,7 +61,10 @@
         a { text-decoration: none; color: inherit; }
         
         /* TOP BAR */
-        .top-bar { background: var(--dark); color: var(--white); padding: 8px 5%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; position: fixed; top: 70px; width: 100%; z-index: 999; }
+        .top-bar { background: var(--dark); color: var(--white); padding: 8px 5%; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 0.85rem; position: fixed; top: 70px; width: 100%; z-index: 999; }
+        .top-bar .promo-banner { display: block; width: 166px; flex: 0 1 auto; }
+        .top-bar .promo-banner img { width: 100%; }
+        .top-bar > span { white-space: nowrap; }
         .top-bar a { color: var(--accent); }
         .top-bar a:hover { text-decoration: underline; }
         
@@ -288,7 +291,8 @@
 
         /* Tablets and small laptops (768px and below) */
         @media (max-width: 768px) {
-            .top-bar { display: none; }
+            .top-bar { padding: 6px 3%; gap: 8px; font-size: 0.75rem; }
+            .top-bar .promo-banner { width: clamp(64px, 24vw, 166px); }
             .hero { flex-direction: column; }
             .hero-right { display: none; }
             .hero-left { padding: 100px 5% 60px; }
@@ -343,6 +347,8 @@
         /* Standard phones (360px and below) */
         @media (max-width: 360px) {
             .navbar { padding: 0 3%; height: 60px; }
+            .top-bar { top: 60px; padding: 6px 2%; gap: 6px; font-size: 0.65rem; }
+            .top-bar .promo-banner { width: clamp(58px, 24vw, 86px); }
             .navbar .logo { font-size: 1.2rem; }
             .hero-left-inner h1 { font-size: 1.6rem; }
             .hero-left-inner p { font-size: 0.85rem; }
@@ -506,6 +512,7 @@
 
     <!-- TOP BAR -->
     <div class="top-bar">
+        <a class="promo-banner" href="https://midnightitsalmost.github.io/" target="_blank" rel="noopener noreferrer"><img src="images/midnight.png" alt="Midnight It's Almost"></a>
         <span>Follow us: <a href="https://www.facebook.com/groups/798617002450170/" target="_blank" rel="noopener noreferrer">Facebook</a> | <a href="https://www.youtube.com/@dominionworldoutreachniger6622" target="_blank" rel="noopener noreferrer">YouTube</a></span>
     </div>
 
