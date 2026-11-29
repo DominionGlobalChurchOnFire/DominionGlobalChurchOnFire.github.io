@@ -65,6 +65,8 @@
         .top-bar .promo-banner { display: block; width: 166px; flex: 0 1 auto; }
         .top-bar .promo-banner img { width: 100%; }
         .top-bar > span { white-space: nowrap; }
+        .top-bar .relief-link { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .top-bar .relief-link img { width: 18px; height: 18px; object-fit: contain; }
         .top-bar a { color: var(--accent); }
         .top-bar a:hover { text-decoration: underline; }
         
@@ -347,8 +349,10 @@
         /* Standard phones (360px and below) */
         @media (max-width: 360px) {
             .navbar { padding: 0 3%; height: 60px; }
-            .top-bar { top: 60px; padding: 6px 2%; gap: 6px; font-size: 0.65rem; }
-            .top-bar .promo-banner { width: clamp(58px, 24vw, 86px); }
+            .top-bar { top: 60px; padding: 6px 2%; gap: 4px; font-size: 0.55rem; }
+            .top-bar .promo-banner { width: clamp(48px, 19vw, 72px); }
+            .top-bar .relief-link { gap: 3px; }
+            .top-bar .relief-link img { width: 14px; height: 14px; }
             .navbar .logo { font-size: 1.2rem; }
             .hero-left-inner h1 { font-size: 1.6rem; }
             .hero-left-inner p { font-size: 0.85rem; }
@@ -514,6 +518,7 @@
     <div class="top-bar">
         <a class="promo-banner" href="https://midnightitsalmost.github.io/" target="_blank" rel="noopener noreferrer"><img src="images/midnight.png" alt="Midnight It's Almost"></a>
         <span>Follow us: <a href="https://www.facebook.com/groups/798617002450170/" target="_blank" rel="noopener noreferrer">Facebook</a> | <a href="https://www.youtube.com/@dominionworldoutreachniger6622" target="_blank" rel="noopener noreferrer">YouTube</a></span>
+        <a class="relief-link" href="https://globalchristianrelief.org/" target="_blank" rel="noopener noreferrer"><img src="https://media.globalchristianrelief.org/2026/02/cropped-Favicon-Logo-2-32x32.png" alt="">Global Christian Relief</a>
     </div>
 
     <!-- HERO -->
