@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Matched the spacing between the Praise & Worship buttons and music player to the Nigeria Hymns App button spacing.
+- Removed the short divider line between the Praise & Worship buttons and music player.
 - Added a Nigeria Hymns App link below the Praise & Worship music player.
 - Added a Global Christian Relief link with its favicon to the homepage top bar.
 - Replaced `images/midnight.png` with the white banner artwork from `images/midnight_white.png`.
