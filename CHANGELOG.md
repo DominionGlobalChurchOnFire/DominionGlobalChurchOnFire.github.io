@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a “Why He Died” YouTube link before the Nigeria Hymns App button in Praise & Worship.
 - Added a Nactor link beside the Nigeria Hymns App button in Praise & Worship.
 - Matched the spacing between the Praise & Worship buttons and music player to the Nigeria Hymns App button spacing.
 - Removed the short divider line between the Praise & Worship buttons and music player.
