@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a Nigeria Hymns App link below the Praise & Worship music player.
 - Added a Global Christian Relief link with its favicon to the homepage top bar.
 - Replaced `images/midnight.png` with the white banner artwork from `images/midnight_white.png`.
 - Changed the Midnight banner text to white for better contrast.
