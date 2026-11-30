@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Automatically collapsed the mobile navigation menu after selecting a menu item.
 - Added a mobile screen-rotation control to the Jesus Christ, King David, and Moses video players.
 - Moved the selected-song Download button beneath Shuffle and removed the song title beneath it.
 - Stacked “on Fire” beneath “Dominion Global Church” in the homepage navbar at widths of 500px and below.

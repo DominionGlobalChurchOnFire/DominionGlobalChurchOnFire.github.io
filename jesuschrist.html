@@ -301,6 +301,8 @@
           return;
         }
 
+        updateRotationControl(true, false, "Requesting landscape orientation…");
+
         if (!screen.orientation || typeof screen.orientation.lock !== "function") {
           updateRotationControl(true, false, "Automatic rotation isn't supported here. Turn your device sideways, or tap Exit full screen to leave.");
           return;
@@ -308,8 +310,10 @@
 
         try {
           await screen.orientation.lock("landscape");
+          if (document.fullscreenElement !== playerCard) return;
           updateRotationControl(true, true, "Screen rotated to landscape. Tap Exit rotation to return.");
         } catch (error) {
+          if (document.fullscreenElement !== playerCard) return;
           updateRotationControl(true, false, "Automatic rotation was blocked. Turn your device sideways, or tap Exit full screen to leave.");
         }
       }

@@ -761,6 +761,9 @@
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', function(e) {
                 e.preventDefault();
+                if (this.closest('.nav-links')) {
+                    document.querySelector('.nav-links').classList.remove('show');
+                }
                 const t = document.querySelector(this.getAttribute('href'));
                 if (t) {
                     const offset = 110;
