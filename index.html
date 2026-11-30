@@ -458,6 +458,10 @@
         .main-prev-btn:hover, .main-next-btn:hover { background: var(--primary); color: white; }
         .main-shuffle-check { display: flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer; color: #555; font-size: 0.8rem; }
         .main-shuffle-check input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; accent-color: #2196F3; }
+        .main-player-options { display: flex; flex-direction: column; align-items: stretch; gap: 2px; flex-shrink: 0; width: max-content; }
+        .main-player-options .main-shuffle-check { justify-content: center; }
+        .music-download-button { width: 100%; padding: 3px 0; font-size: 0.65rem; line-height: 1.2; text-align: center; }
+        .music-download-button[hidden] { display: none; }
         
         /* TRACK LIST */
         .music-list-layout { display: flex; align-items: stretch; gap: 12px; }
@@ -467,10 +471,6 @@
         .music-list-container::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
         .music-list-container::-webkit-scrollbar-thumb:hover { background: var(--accent); }
         .music-list-container { scrollbar-width: thin; scrollbar-color: var(--primary) rgba(255,255,255,0.05); }
-        .music-download-panel { display: flex; flex: 0 0 120px; flex-direction: column; align-items: stretch; gap: 8px; }
-        .music-download-panel [hidden] { display: none; }
-        .music-download-button { padding: 8px 10px; text-align: center; }
-        .music-download-title { color: rgba(255,255,255,0.75); font-size: 0.8rem; text-align: center; overflow-wrap: anywhere; }
         .music-track { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: background 0.2s; margin-bottom: 4px; direction: ltr; }
         .music-track:hover { background: rgba(255,255,255,0.08); }
         .music-track.active { background: rgba(255,255,255,0.12); }
@@ -491,8 +491,6 @@
             .main-progress-container { order: 10; width: calc(100% - 24px); margin: 4px 12px 0; }
             .music-list-container { max-height: 207px; }
             .music-list-layout { gap: 8px; }
-            .music-download-panel { flex-basis: 100px; }
-            .music-download-button { padding: 8px 6px; }
         }
     </style>
 </head>
@@ -588,16 +586,15 @@
                 <button class="main-prev-btn" onclick="prevTrack()">‹</button>
                 <button class="main-next-btn" onclick="nextTrack()">›</button>
                 <button class="main-volume-btn" id="mainVolumeBtn" onclick="toggleMute()">🔊</button>
-                <label class="main-shuffle-check"><input type="checkbox" id="mainShuffleCheck" onchange="toggleShuffle()"> <span data-i18n="music_shuffle">Shuffle</span></label>
+                <div class="main-player-options">
+                    <label class="main-shuffle-check"><input type="checkbox" id="mainShuffleCheck" onchange="toggleShuffle()"> <span data-i18n="music_shuffle">Shuffle</span></label>
+                    <a class="btn btn-primary music-download-button" id="musicDownloadLink" download hidden>Download</a>
+                </div>
             </div>
             <!-- Track List -->
             <div class="music-list-layout">
                 <div class="music-list-container" id="musicList">
                     <!-- Tracks loaded dynamically from music/ folder -->
-                </div>
-                <div class="music-download-panel">
-                    <a class="btn btn-primary music-download-button" id="musicDownloadLink" download hidden>Download</a>
-                    <div class="music-download-title" id="musicDownloadTitle" hidden></div>
                 </div>
             </div>
         </div>
@@ -967,9 +964,6 @@
             downloadLink.href = mainAudio.src;
             downloadLink.download = musicFiles[index];
             downloadLink.hidden = false;
-            var downloadTitle = document.getElementById('musicDownloadTitle');
-            downloadTitle.textContent = formatTrackName(musicFiles[index]);
-            downloadTitle.hidden = false;
             // Update active track highlight
             var tracks = document.querySelectorAll('.music-track');
             tracks.forEach(function(t) { t.classList.remove('active'); });
