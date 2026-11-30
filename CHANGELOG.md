@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Hid the video player’s episode and season header metadata while in fullscreen rotation mode.
+- Hid the video player’s status dot, episode/part title, and season metadata whenever fullscreen rotation is active.
 - Automatically collapsed the mobile navigation menu after selecting a menu item.
 - Added a mobile screen-rotation control to the Jesus Christ, King David, and Moses video players.
 - Moved the selected-song Download button beneath Shuffle and removed the song title beneath it.

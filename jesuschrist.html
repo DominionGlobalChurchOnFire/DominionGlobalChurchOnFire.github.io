@@ -91,7 +91,8 @@
     .control-btn:disabled { color: #687080; cursor: not-allowed; opacity: 0.55; }
     .control-btn svg { width: 15px; height: 15px; fill: currentColor; }
     .rotate-screen-btn { display: none; }
-    .player-card:fullscreen .player-head { display: none; }
+    .player-card.rotation-active .player-head { display: none; }
+    .player-card:fullscreen .player-head, .player-card:-webkit-full-screen .player-head { display: none; }
     .player-card:fullscreen .controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .player-card:fullscreen .rotate-screen-btn { display: inline-flex; }
     .rotation-status { margin: 0; padding: 0 20px 10px; color: var(--muted); font-size: 0.72rem; line-height: 1.4; text-align: center; }
@@ -270,18 +271,24 @@
       var loadTimer = null;
 
       function updateRotationControl(active, locked, message) {
+        playerCard.classList.toggle("rotation-active", active);
         rotateScreenBtn.setAttribute("aria-pressed", active ? "true" : "false");
         rotateScreenBtn.querySelector("span").textContent = active ? (locked ? "Exit rotation" : "Exit full screen") : "Rotate screen";
         rotationStatus.textContent = message;
         rotationStatus.hidden = !message;
       }
 
+      function getFullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || null;
+      }
+
       async function toggleScreenRotation() {
-        if (document.fullscreenElement === playerCard) {
+        if (getFullscreenElement() === playerCard) {
           if (screen.orientation && typeof screen.orientation.unlock === "function") screen.orientation.unlock();
-          if (typeof document.exitFullscreen === "function") {
+          var exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen;
+          if (typeof exitFullscreen === "function") {
             try {
-              await document.exitFullscreen();
+              await exitFullscreen.call(document);
             } catch (error) {
               rotationStatus.textContent = "Use the browser's full-screen control to exit.";
               rotationStatus.hidden = false;
@@ -290,15 +297,21 @@
           return;
         }
 
-        if (typeof playerCard.requestFullscreen !== "function") {
+        var requestFullscreen = playerCard.requestFullscreen || playerCard.webkitRequestFullscreen;
+        if (typeof requestFullscreen !== "function") {
           updateRotationControl(false, false, "Automatic screen rotation isn't available here. Turn your device sideways.");
           return;
         }
 
         try {
-          await playerCard.requestFullscreen();
+          await requestFullscreen.call(playerCard);
         } catch (error) {
           updateRotationControl(false, false, "Full-screen mode is unavailable. Turn your device sideways to watch in landscape.");
+          return;
+        }
+
+        if (getFullscreenElement() !== playerCard) {
+          updateRotationControl(false, false, "");
           return;
         }
 
@@ -311,20 +324,23 @@
 
         try {
           await screen.orientation.lock("landscape");
-          if (document.fullscreenElement !== playerCard) return;
+          if (getFullscreenElement() !== playerCard) return;
           updateRotationControl(true, true, "Screen rotated to landscape. Tap Exit rotation to return.");
         } catch (error) {
-          if (document.fullscreenElement !== playerCard) return;
+          if (getFullscreenElement() !== playerCard) return;
           updateRotationControl(true, false, "Automatic rotation was blocked. Turn your device sideways, or tap Exit full screen to leave.");
         }
       }
 
-      document.addEventListener("fullscreenchange", function () {
-        if (document.fullscreenElement !== playerCard && rotateScreenBtn.getAttribute("aria-pressed") === "true") {
+      function handleFullscreenChange() {
+        if (getFullscreenElement() !== playerCard && rotateScreenBtn.getAttribute("aria-pressed") === "true") {
           if (screen.orientation && typeof screen.orientation.unlock === "function") screen.orientation.unlock();
           updateRotationControl(false, false, "");
         }
-      });
+      }
+
+      document.addEventListener("fullscreenchange", handleFullscreenChange);
+      document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
 
       function previewUrl(episode) {
         return "https://drive.google.com/file/d/" + episode.id + "/preview";
