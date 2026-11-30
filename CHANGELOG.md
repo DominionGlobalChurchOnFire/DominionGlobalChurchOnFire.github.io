@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stacked “on Fire” beneath “Dominion Global Church” in the homepage navbar at widths of 500px and below.
 - Added a “Why He Died” YouTube link before the Nigeria Hymns App button in Praise & Worship.
 - Added a Nactor link beside the Nigeria Hymns App button in Praise & Worship.
 - Matched the spacing between the Praise & Worship buttons and music player to the Nigeria Hymns App button spacing.

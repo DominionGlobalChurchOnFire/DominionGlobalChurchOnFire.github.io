@@ -79,7 +79,8 @@
         }
         .navbar .logo { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; color: var(--primary); white-space: nowrap; flex-shrink: 0; }
         .navbar .logo img { height: 40px; width: auto; }
-        .navbar .logo span { color: var(--accent); }
+        .navbar .logo > span { color: var(--primary); }
+        .navbar .logo > span span { color: var(--accent); }
         .nav-links { display: flex; gap: 25px; list-style: none; align-items: center; }
         .nav-links a { display: inline-block; font-size: 0.9rem; font-weight: 500; color: var(--dark); padding: 8px 12px; border-radius: 50px; transition: color 0.3s, background-color 0.3s; white-space: nowrap; }
         .nav-links a:hover { background: var(--primary); color: var(--white); }
@@ -348,6 +349,10 @@
             .ct-form input, .ct-form textarea { padding: 10px; font-size: 0.9rem; }
         }
 
+        @media (max-width: 500px) {
+            .navbar .logo > span span { display: block; }
+        }
+
         /* Standard phones (360px and below) */
         @media (max-width: 360px) {
             .navbar { padding: 0 3%; height: 60px; }
@@ -495,7 +500,7 @@
 
     <!-- NAV -->
     <nav class="navbar">
-        <div class="logo"><img src="cdn/files/uploads/10469550/logo.png" alt="Logo">Dominion Global Church <span>on Fire</span></div>
+        <div class="logo"><img src="cdn/files/uploads/10469550/logo.png" alt="Logo"><span>Dominion Global Church <span>on Fire</span></span></div>
         <ul class="nav-links">
             <li class="lang-selector">
                 <select id="langSelect">
