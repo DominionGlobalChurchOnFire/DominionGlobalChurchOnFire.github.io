@@ -38972,3 +38972,17 @@ Three Git settings configured to prevent future history growth on this PC:
 - The DRM tool exited successfully and reported 3 successful files and 0 failures; it warned that it could not read stream information for the input files.
 - All 14 `Cooler.Test.ahk` mocked assertions passed. The existing LibreHardwareMonitor check found zero CPU temperature sensors; the Core Temp check passed.
 - `git diff --check` passed for the website changes; no browser playback test was run.
+
+---
+
+## Session Date: 2026-11-30 - Dominion Global Church Website Updates
+
+### Changes
+- **Responsive navigation:** Stacked “on Fire” beneath “Dominion Global Church” at viewport widths of 500px and below, and made the mobile hamburger menu collapse after a menu item is selected.
+- **Praise & Worship music player:** Moved the selected-song Download button beneath Shuffle and removed the song name displayed below the button.
+- **Video players:** Added mobile screen-rotation controls and hid the status dot, episode/part title, and season metadata during fullscreen rotation on `jesuschrist.html`, `kingdavid.html`, and `moses.html`.
+- **HTML language:** Confirmed all four HTML pages already declare English; no changes were needed.
+- **Changelog:** Recorded the user-facing website changes in `CHANGELOG.md`.
+
+### Verification
+- Reviewed the updated markup and responsive/fullscreen behavior rules; no browser or physical-device visual test was run.
