@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added “Put Your Love Glasses On” to the Praise & Worship music playlist.
 - Hid the video player’s status dot, episode/part title, and season metadata whenever fullscreen rotation is active.
 - Automatically collapsed the mobile navigation menu after selecting a menu item.
 - Added a mobile screen-rotation control to the Jesus Christ, King David, and Moses video players.
